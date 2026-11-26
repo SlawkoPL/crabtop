@@ -1,0 +1,9 @@
+[package]
+name = "crabtop"
+version = "0.1.0"
+edition = "2024"
+description = "Crabtop - your system utility manager"
+
+[dependencies]
+crossterm = "0.29.0"
+sysinfo = "0.40.4"
