@@ -31,3 +31,6 @@ cd crabtop
 
 # Run in release mode for best performance
 cargo run --release
+```
+
+![CrabTOP](imgs/rust_ferris.png)
