@@ -15,6 +15,7 @@
 * **Live System Metrics:** Real-time CPU usage, RAM consumption (GB & %), thread count, and active process counter.
 * **Non-blocking Controls:** Instant keyboard input powered by `crossterm` (press `q` to quit cleanly).
 * **Lightweight:** Minimal resource footprint using `sysinfo`.
+* **Updated** Display 10 processes with CPU Usage and PID.
 
 ## 📸 Preview
 
