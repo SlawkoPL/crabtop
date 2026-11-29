@@ -1,4 +1,4 @@
-use std::{thread, time::Duration};
+use std::{os::windows::process, thread, time::Duration};
 use sysinfo::System;
 use crossterm::{
     event::{self, Event, KeyCode, KeyEventKind},
@@ -31,6 +31,7 @@ fn main() -> std::io::Result<()> {
         print!("\x1B[2J\x1B[1;1H");
 
         println!("CrabTOP 🦀 - your system utility manager\n");
+        println!("🖥️ System: {:?}", System::name());
         println!("⚙️  Open processes: {}", sys.processes().len());
         println!("🧵 Threads: {}", sys.cpus().len());
 
@@ -41,6 +42,20 @@ fn main() -> std::io::Result<()> {
         println!("💻 CPU Usage: {:.1}%", sys.global_cpu_usage());
         println!("💾 RAM Usage: {:.1}% ({:.2} / {:.2} GB)", (used_ram / total_ram) * 100.0, used_ram, total_ram);
 
+        let mut i = 0;
+
+        println!();
+        println!("💽 Active tasks:");
+
+        for (pid, process) in sys.processes(){
+            i = i+1;
+            println!("PID: [{pid}], Name: {:?}, CPU Usage: {:?}", process.name(), process.cpu_usage());
+            
+            if i == 10{
+                break;
+            }
+        }
+        println!();
         println!("Press q to exit this app");
 
         thread::sleep(Duration::from_secs(1));
